@@ -169,18 +169,13 @@ php -S 127.0.0.1:8000 server.php
 ```
 
 **Provide results directory to the viewer**
-
-`php -S` can't pass CLI args to the script. Use either:
-
-1. Query string:
-   ```
-   http://127.0.0.1:8000/server.php?path=/absolute/path/to/results
-   ```
-2. Environment variable:
-   ```bash
-   JSON_PATH=/absolute/path/to/results php -S 127.0.0.1:8000 server.php
-   ```
-
+```
+http://127.0.0.1:8008/?path=/path/to/results
+```
+or, to user default location "../OUT/"
+```
+http://127.0.0.1:8008/?
+```
 The viewer shows one line per detected injection with: type, parameter, payload, element/tag, URL, and a popup to view/copy the raw request.
 
 ---
