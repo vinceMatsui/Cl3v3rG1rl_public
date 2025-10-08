@@ -1,7 +1,12 @@
 <?php
 // Récupère le chemin du dossier JSON
-$jsonDir = "../OUT/";
 
+if(empty($_GET['path'])){
+  $jsonDir = "../OUT/";
+}
+else{
+  $jsonDir = $_GET['path'];//check ici path etc..;
+}
 // Vérifie que le dossier existe
 if (!is_dir($jsonDir)) {
     die("Dossier JSON introuvable : $jsonDir");
